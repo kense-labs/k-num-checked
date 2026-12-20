@@ -5,6 +5,7 @@ fn main() {
     assert(num_checked::checked_add(hi, 1, v) == 1 && v == 123);
     assert(num_checked::checked_add(lo, hi, v) == 0 && v == -1);
     assert(num_checked::checked_sub(0, lo, v) == 1 && v == -1);
+    assert(num_checked::checked_sub(10, 3, v) == 0 && v == 7);
     assert(num_checked::checked_mul(-4294967296, 2147483648, v) == 0 && v == lo);
     assert(num_checked::checked_mul(lo, -1, v) == 1 && v == lo);
     assert(num_checked::checked_diagnostic(num_checked::checked_div(lo, -1, true, v)) == "overflow" && v == lo);
