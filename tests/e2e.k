@@ -12,5 +12,11 @@ fn main() {
     assert(num_checked::checked_div(1, 0, false, v) == 2 && num_checked::checked_div(-7, 3, true, v) == 3 && v == lo);
     var b = 0; assert(num_checked::checked_div(-7, 3, false, b) == 0 && b == -2 && v == lo);
     for i in 256 { for j in 256 { let a = i - 128; let x = j - 128; assert(num_checked::checked_mul(a, x, b) == 0 && b == a * x && num_checked::checked_add(a, x, b) == 0 && b == a + x); } }
+    assert(num_checked::checked_neg(lo, b) == 1 && num_checked::checked_neg(-42, b) == 0 && b == 42);
+    assert(num_checked::checked_abs(lo, b) == 1 && num_checked::checked_abs(-42, b) == 0 && b == 42);
+    assert(num_checked::checked_rem(7, 0, b) == 2 && num_checked::checked_rem(lo, -1, b) == 1 && num_checked::checked_rem(-7, 3, b) == 0 && b == -1);
+    assert(num_checked::checked_shl(1, 64, b) == 1 && num_checked::checked_shl(1, 10, b) == 0 && b == 1024);
+    assert(num_checked::checked_shr(1024, -1, b) == 1 && num_checked::checked_shr(1024, 10, b) == 0 && b == 1);
+    assert(num_checked::checked_pow(2, 10, b) == 0 && b == 1024 && num_checked::checked_pow(10, 19, b) == 1 && num_checked::checked_pow(2, -1, b) == 1);
     print("E2E OK");
 }

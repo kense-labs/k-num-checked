@@ -3,8 +3,17 @@
 建议导入名为 `num_checked`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-checked_add(input, options) -> Result
-checked_diagnostic(error) -> Diagnostic
+checked_add(a, b, out) -> i64
+checked_sub(a, b, out) -> i64
+checked_mul(a, b, out) -> i64
+checked_div(a, b, exact, out) -> i64
+checked_rem(a, b, out) -> i64
+checked_neg(a, out) -> i64
+checked_abs(a, out) -> i64
+checked_shl(a, shift, out) -> i64
+checked_shr(a, shift, out) -> i64
+checked_pow(base, exp, out) -> i64
+checked_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

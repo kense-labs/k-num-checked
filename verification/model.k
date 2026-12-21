@@ -148,4 +148,16 @@ fn main() {
         else { rc = num_checked::checked_div(a, b, true, out); }
         law(k, codes[k] == 0, rc == 0, rc == codes[k] && out == values[k]); k += 1;
     } } }
+    for i in 32 {
+        var o1: i64 = 0; var o2: i64 = 0; var o3: i64 = 0; var o4: i64 = 0; var o5: i64 = 0; var o6: i64 = 0;
+        let a = i - 16;
+        let ok = num_checked::checked_neg(a, o1) == 0
+            && num_checked::checked_abs(a, o2) == 0
+            && num_checked::checked_rem(a, 5, o3) == 0
+            && num_checked::checked_shl(1, i % 16, o4) == 0
+            && num_checked::checked_shr(o4, i % 16, o5) == 0
+            && num_checked::checked_pow(2, i % 16, o6) == 0;
+        let post = o1 == -a && o2 == (if a < 0 { -a } else { a }) && o3 == rem(a, 5) && o5 == 1 && o6 == o4;
+        law(k + i, true, ok, post);
+    }
 }

@@ -2,6 +2,11 @@
 
 All notable changes to `k-num-checked` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `checked_rem`, `checked_neg`, `checked_abs`, `checked_shl`, `checked_shr`, and `checked_pow`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
