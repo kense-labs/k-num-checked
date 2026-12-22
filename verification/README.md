@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `5e067fc4366b92db787681be2f7de8dc456ba3eb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `39d99fda446b60f4d112167cbd71c5b30a1cd7d8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为有符号 i64 加减乘及除法，按符号先检查边界，再执行运算。除法支持向零截断或要求整除。溢出、除零、精度不足分别报告并保留输出。未覆盖浮点、无符号或其他位宽。
-- [独立判据及枚举](model.k) 生成 1024 个观察值，期望为真的有 649 个，为假的有 375 个。
+- [独立判据及枚举](model.k) 生成 1056 个观察值，期望为真的有 681 个，为假的有 375 个。
 - 输入边界为16 个含 i64 极值、平方根和符号边界的整数，两两组合四种运算。以 Python 任意精度整数离线计算 1024 项错误码和精确结果，逐项核对输出保留。端到端另测截断和全部有符号八位值的加乘。
-- 契约文件 SHA-256 为 `a1e0174904f1e22c86b8719b7448bef89543f7a3f5b01e6d29ce1fba3d919dd7`。
+- 契约文件 SHA-256 为 `8a84e7fbc514a97c2d9026d3f41d7252822e0a4276b8885ba34f659e059d1f1f`。
 
 ## 结果
 
 ```text
-states: 2047 generated, 1024 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=1023 Evaluate=1023
+states: 2111 generated, 1056 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=1055 Evaluate=1055
 VERDICT: PASS
-states: 2049 generated, 1025 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=1024 Evaluate=1024
+states: 2113 generated, 1057 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=1056 Evaluate=1056
 VERDICT: PASS
 ```
 
